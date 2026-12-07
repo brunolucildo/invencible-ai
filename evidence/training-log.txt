@@ -1,0 +1,60 @@
+Geração 77: melhor P5 (rating 637, precisão 47.4%)
+Geração 78: treino concluído, começa o torneio.
+Geração 78: melhor P5 (rating 659, precisão 47.9%)
+P1 substituído por mutação de P5.
+Geração 79: treino concluído, começa o torneio.
+Geração 79: melhor P5 (rating 664, precisão 49.0%)
+Geração 80: treino concluído, começa o torneio.
+Geração 80: melhor P5 (rating 625, precisão 51.0%)
+Geração 81: treino concluído, começa o torneio.
+Geração 81: melhor P5 (rating 613, precisão 48.4%)
+P4 substituído por mutação de P5.
+Geração 82: treino concluído, começa o torneio.
+Geração 82: melhor P5 (rating 628, precisão 49.5%)
+Geração 83: treino concluído, começa o torneio.
+Geração 83: melhor P3 (rating 619, precisão 49.0%) — novo líder!
+Geração 84: treino concluído, começa o torneio.
+Geração 84: melhor P3 (rating 632, precisão 47.4%)
+P1 substituído por mutação de P3.
+Geração 85: treino concluído, começa o torneio.
+Geração 85: melhor P3 (rating 642, precisão 45.3%)
+Geração 86: treino concluído, começa o torneio.
+Geração 86: melhor P6 (rating 609, precisão 52.1%) — novo líder!
+Geração 87: treino concluído, começa o torneio.
+Geração 87: melhor P6 (rating 612, precisão 51.0%)
+P4 substituído por mutação de P6.
+Geração 88: treino concluído, começa o torneio.
+Geração 88: melhor P2 (rating 593, precisão 52.6%) — novo líder!
+Geração 89: treino concluído, começa o torneio.
+Geração 89: melhor P6 (rating 627, precisão 49.5%) — novo líder!
+Geração 90: treino concluído, começa o torneio.
+Geração 90: melhor P6 (rating 626, precisão 47.9%)
+P1 substituído por mutação de P6.
+Geração 91: treino concluído, começa o torneio.
+Geração 91: melhor P4 (rating 620, precisão 49.5%) — novo líder!
+Geração 92: treino concluído, começa o torneio.
+Geração 92: melhor P6 (rating 611, precisão 46.9%) — novo líder!
+Geração 93: treino concluído, começa o torneio.
+Geração 93: melhor P6 (rating 633, precisão 48.4%)
+P2 substituído por mutação de P6.
+Geração 94: treino concluído, começa o torneio.
+Geração 94: melhor P6 (rating 631, precisão 49.0%)
+Geração 95: treino concluído, começa o torneio.
+Geração 95: melhor P6 (rating 617, precisão 49.0%)
+Geração 96: treino concluído, começa o torneio.
+Geração 96: melhor P5 (rating 616, precisão 56.3%) — novo líder!
+P3 substituído por mutação de P5.
+Geração 97: treino concluído, começa o torneio.
+Geração 97: melhor P5 (rating 606, precisão 55.2%)
+Geração 98: treino concluído, começa o torneio.
+Geração 98: melhor P1 (rating 595, precisão 52.6%) — novo líder!
+Geração 99: treino concluído, começa o torneio.
+Geração 99: melhor P5 (rating 591, precisão 51.0%) — novo líder!
+P4 substituído por mutação de P5.
+Geração 100: treino concluído, começa o torneio.
+Geração 100: melhor P3 (rating 613, precisão 52.1%) — novo líder!
+Geração 101: treino concluído, começa o torneio.
+Geração 101: melhor P6 (rating 603, precisão 47.9%) — novo líder!
+Geração 102: treino concluído, começa o torneio.
+Geração 102: melhor P6 (rating 604, precisão 49.0%)
+P2 substituído por mutação de P6.

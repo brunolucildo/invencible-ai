@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Invencible IA — xadrez neural no navegador</title>
+<style>
+  :root {
+    --bg: #0e1117;
+    --panel: #151a23;
+    --panel-2: #1b2230;
+    --line: #273044;
+    --text: #e6eaf2;
+    --muted: #8c97ad;
+    --accent: #6ee7b7;
+    --accent-2: #7aa2ff;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --radius: 12px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  button, select, input { font: inherit; color: inherit; }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 480px; height: 100vh; }
+  .stage { padding: 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: auto; }
+  .title { align-self: stretch; display: flex; align-items: baseline; gap: 12px; }
+  .title h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+  .title h1 span { color: var(--accent); }
+  .title p { margin: 0; color: var(--muted); font-size: 13px; }
+  .board-wrap { position: relative; width: min(100%, calc(100vh - 230px), 720px); aspect-ratio: 1; }
+  #board { width: 100%; height: 100%; display: block; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.45); cursor: pointer; }
+  .promo { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(8,10,14,.62); border-radius: 8px; }
+  .promo.hidden { display: none; }
+  .promo-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; }
+  .promo-box p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .promo-box button { font-size: 44px; line-height: 1; width: 68px; height: 68px; margin: 0 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .promo-box button:hover { border-color: var(--accent); }
+  .game-bar { width: min(100%, calc(100vh - 230px), 720px); display: flex; flex-direction: column; gap: 8px; }
+  .status-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  #game-status { font-weight: 600; }
+  #game-hint { color: var(--muted); text-align: right; }
+  .evalbar { position: relative; height: 10px; background: #262d3b; border-radius: 6px; overflow: hidden; }
+  .evalbar > div { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #f1f5f9, #cbd5e1); transition: width .25s; }
+  .evalbar-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .moves { font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.6; color: #c3cbdb; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; max-height: 84px; overflow: auto; min-height: 40px; }
+  .moves b { color: var(--muted); font-weight: 500; }
+
+  .panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  .card h2 em { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--text); font-weight: 500; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { flex: 1 1 auto; padding: 10px 14px; border-radius: 9px; border: 1px solid var(--line); background: #232c3f; cursor: pointer; font-weight: 600; transition: background .15s, border-color .15s, transform .05s; }
+  .btn:hover:not(:disabled) { border-color: #3a4766; background: #2a3550; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.primary { background: #0f8f6a; border-color: #17b185; color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: #12a579; border-color: #34d3a4; }
+  .btn.danger { background: #8a2f3b; border-color: #b4414f; color: #fff; }
+  .btn.danger:hover:not(:disabled) { background: #a23a48; border-color: #d65565; }
+  .btn.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn.small { padding: 7px 10px; font-weight: 500; font-size: 13px; }
+  .field { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .field input[type=range] { flex: 1; accent-color: var(--accent); }
+  .field select { background: #232c3f; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; }
+  .field output { color: var(--text); min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; background: #263046; color: var(--muted); }
+  .chip.run { background: rgba(110,231,183,.15); color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat { background: #141a26; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .progress { height: 6px; background: #0f141e; border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .2s; }
+  .plabel { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  canvas.viz { width: 100%; display: block; border-radius: 8px; background: #0f141e; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; font-size: 11px; color: var(--muted); padding: 0 6px 6px; }
+  td { padding: 5px 6px; border-top: 1px solid #222b3d; }
+  td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+  tr.best td { background: rgba(110,231,183,.07); }
+  .bar { height: 5px; background: #0f141e; border-radius: 3px; width: 70px; display: inline-block; vertical-align: middle; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent-2); }
+  .log { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #aab4c8; max-height: 130px; overflow: auto; line-height: 1.5; }
+  .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; }
+  @media (max-width: 1050px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); }
+    .board-wrap, .game-bar { width: min(100%, 640px); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="stage">
+    <div class="title">
+      <h1>Invencible <span>IA</span></h1>
+      <p>rede neural treinada no navegador · busca alfa-beta · xadrez com todas as regras</p>
+    </div>
+    <div class="board-wrap">
+      <canvas id="board"></canvas>
+      <div id="promo" class="promo hidden">
+        <div class="promo-box"><p>Promover o peão para:</p><div id="promo-buttons"></div></div>
+      </div>
+    </div>
+    <div class="game-bar">
+      <div class="status-row"><span id="game-status">—</span><span id="game-hint"></span></div>
+      <div>
+        <div class="evalbar"><div id="evalfill" style="width:50%"></div></div>
+        <div class="evalbar-label"><span>Pretas</span><span id="evaltext">avaliação da rede</span><span>Brancas</span></div>
+      </div>
+      <div class="moves" id="moves"></div>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <section class="card">
+      <h2>Treinamento <span id="phase" class="chip">parado</span></h2>
+      <div class="row">
+        <button id="btn-start" class="btn primary">▶ Iniciar treinamento</button>
+        <button id="btn-stop" class="btn danger" disabled>■ Parar treinamento</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="btn-export" class="btn small" title="Baixa um arquivo .json com todas as gerações, jogadores e o registro do treino">⬇ Exportar métricas</button>
+        <button id="btn-record" class="btn small" title="Grava esta aba em vídeo (.webm); o navegador pede para você escolher o que compartilhar">⏺ Gravar tela</button>
+      </div>
+      <div class="field">Velocidade
+        <input id="speed" type="range" min="1" max="40" value="4" />
+        <output id="speed-out">1,0x</output>
+      </div>
+      <p class="note">Vários jogadores (redes) aprendem com o professor, jogam um torneio, e o melhor é eleito. O pior é substituído por uma mutação do melhor — para sempre, até você parar.</p>
+    </section>
+
+    <section class="card">
+      <h2>Painel de treino <em id="gen-label">geração 0</em></h2>
+      <div class="grid">
+        <div class="stat"><b id="s-gen">0</b><span>gerações</span></div>
+        <div class="stat"><b id="s-steps">0</b><span>passos</span></div>
+        <div class="stat"><b id="s-games">0</b><span>partidas</span></div>
+        <div class="stat"><b id="s-sps">0</b><span>passos/s</span></div>
+        <div class="stat"><b id="s-acc">—</b><span>precisão (melhor)</span></div>
+        <div class="stat"><b id="s-rating">—</b><span>rating (melhor)</span></div>
+        <div class="stat"><b id="s-vsbot">—</b><span>contra o bot</span></div>
+        <div class="stat"><b id="s-loss">—</b><span>perda média</span></div>
+      </div>
+      <div class="progress"><div id="gen-progress"></div></div>
+      <div class="plabel"><span id="gen-phase">aguardando início</span><span id="s-extra"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Rede do melhor jogador <em id="net-label">—</em></h2>
+      <canvas id="net" class="viz" height="300"></canvas>
+      <p class="note">Mostra o que a rede “enxerga” na posição do tabuleiro: planos de peças → camadas ocultas → lances preferidos e valor. Linhas azuis reforçam, laranja inibem.</p>
+    </section>
+
+    <section class="card">
+      <h2>Evolução</h2>
+      <canvas id="chart-acc" class="viz" height="130"></canvas>
+      <canvas id="chart-rating" class="viz" height="130" style="margin-top:8px"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Jogadores <em id="players-label"></em></h2>
+      <table>
+        <thead><tr><th>Jogador</th><th>Rating</th><th>Precisão</th><th>V / E / D</th></tr></thead>
+        <tbody id="players"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Jogar <em id="mode-label">manual</em></h2>
+      <div class="row">
+        <button id="btn-manual" class="btn on">Jogar manualmente</button>
+        <button id="btn-ai" class="btn">Melhor IA joga</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="btn-new" class="btn small">Nova partida</button>
+        <button id="btn-undo" class="btn small">Desfazer</button>
+        <button id="btn-flip" class="btn small">Virar tabuleiro</button>
+      </div>
+      <div class="field">Você joga de
+        <select id="side"><option value="w">Brancas</option><option value="b">Pretas</option></select>
+        Força
+        <select id="depth">
+          <option value="4">Rápida</option>
+          <option value="6" selected>Forte</option>
+          <option value="8">Máxima</option>
+        </select>
+      </div>
+      <p class="note" id="ai-note">A IA usa uma cópia congelada da melhor rede: a rede ordena e prioriza os lances, a busca alfa-beta confere as táticas.</p>
+    </section>
+
+    <section class="card">
+      <h2>Registro</h2>
+      <div class="log" id="log"></div>
+    </section>
+  </aside>
+</div>
+<script>/*__APP__*/</script>
+</body>
+</html>

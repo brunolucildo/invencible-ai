@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "invencible-ia",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "scripts/serve.ts"],
+      "port": 3000
+    }
+  ]
+}

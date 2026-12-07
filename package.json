@@ -1,0 +1,13 @@
+{
+  "name": "invencible-ia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Invencible IA: rede neural treinada no navegador para jogar xadrez, com busca alfa-beta, painel de treino e tabuleiro em canvas.",
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "dev": "bun run scripts/build.ts && bun run scripts/serve.ts",
+    "serve": "bun run scripts/serve.ts",
+    "test": "bun test"
+  }
+}

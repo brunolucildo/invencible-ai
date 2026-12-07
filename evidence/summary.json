@@ -1,0 +1,124 @@
+{
+  "seed": 20240607,
+  "trainSeconds": 240,
+  "generations": 102,
+  "trainSteps": 154290,
+  "games": 2754,
+  "samplesLabelled": 58626,
+  "bestPlayer": "P6",
+  "bestAccuracy": 0.4895833333333333,
+  "bestRating": 604,
+  "botLevelReached": "2 (busca 1)",
+  "players": [
+    {
+      "name": "P6",
+      "rating": 604,
+      "accuracy": 0.49,
+      "wins": 83,
+      "draws": 118,
+      "losses": 156
+    },
+    {
+      "name": "P4",
+      "rating": 558,
+      "accuracy": 0.557,
+      "wins": 4,
+      "draws": 6,
+      "losses": 11
+    },
+    {
+      "name": "P5",
+      "rating": 585,
+      "accuracy": 0.495,
+      "wins": 112,
+      "draws": 175,
+      "losses": 217
+    },
+    {
+      "name": "P3",
+      "rating": 575,
+      "accuracy": 0.495,
+      "wins": 8,
+      "draws": 17,
+      "losses": 17
+    },
+    {
+      "name": "P2",
+      "rating": 571,
+      "accuracy": 0.49,
+      "wins": 0,
+      "draws": 0,
+      "losses": 0
+    },
+    {
+      "name": "P1",
+      "rating": 539,
+      "accuracy": 0.547,
+      "wins": 12,
+      "draws": 36,
+      "losses": 36
+    }
+  ],
+  "episodesVsBots": {
+    "rede pura (feixe 2 lances) x bot 0 (aleatório)": {
+      "v": 8,
+      "e": 2,
+      "d": 0
+    },
+    "rede pura (feixe 2 lances) x bot 1 (guloso)": {
+      "v": 4,
+      "e": 3,
+      "d": 3
+    },
+    "rede pura (feixe 2 lances) x bot 2 (busca 1)": {
+      "v": 0,
+      "e": 0,
+      "d": 10
+    },
+    "rede pura (feixe 2 lances) x bot 3 (busca 2)": {
+      "v": 0,
+      "e": 0,
+      "d": 10
+    },
+    "rede pura (feixe 2 lances) x bot 4 (busca 3)": {
+      "v": 0,
+      "e": 0,
+      "d": 10
+    },
+    "rede pura (feixe 2 lances) x bot 5 (busca 4)": {
+      "v": 0,
+      "e": 0,
+      "d": 10
+    },
+    "rede + busca prof. 4 x bot 0 (aleatório)": {
+      "v": 10,
+      "e": 0,
+      "d": 0
+    },
+    "rede + busca prof. 4 x bot 1 (guloso)": {
+      "v": 10,
+      "e": 0,
+      "d": 0
+    },
+    "rede + busca prof. 4 x bot 2 (busca 1)": {
+      "v": 9,
+      "e": 1,
+      "d": 0
+    },
+    "rede + busca prof. 4 x bot 3 (busca 2)": {
+      "v": 10,
+      "e": 0,
+      "d": 0
+    },
+    "rede + busca prof. 4 x bot 4 (busca 3)": {
+      "v": 7,
+      "e": 2,
+      "d": 1
+    },
+    "rede + busca prof. 4 x bot 5 (busca 4)": {
+      "v": 4,
+      "e": 1,
+      "d": 5
+    }
+  }
+}

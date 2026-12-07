@@ -1,0 +1,14 @@
+{"generations":102,"steps":154290,"best":"P6","acc":0.4895833333333333,"rating":604,"bot":"busca 1"}
+rede pura (feixe 2 lances) x bot 0 (aleatório): V8 E2 D0
+rede pura (feixe 2 lances) x bot 1 (guloso): V4 E3 D3
+rede pura (feixe 2 lances) x bot 2 (busca 1): V0 E0 D10
+rede pura (feixe 2 lances) x bot 3 (busca 2): V0 E0 D10
+rede pura (feixe 2 lances) x bot 4 (busca 3): V0 E0 D10
+rede pura (feixe 2 lances) x bot 5 (busca 4): V0 E0 D10
+rede + busca prof. 4 x bot 0 (aleatório): V10 E0 D0
+rede + busca prof. 4 x bot 1 (guloso): V10 E0 D0
+rede + busca prof. 4 x bot 2 (busca 1): V9 E1 D0
+rede + busca prof. 4 x bot 3 (busca 2): V10 E0 D0
+rede + busca prof. 4 x bot 4 (busca 3): V7 E2 D1
+rede + busca prof. 4 x bot 5 (busca 4): V4 E1 D5
+exit 0
